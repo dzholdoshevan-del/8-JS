@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Slider — Головоломка</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .tabs {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            background: #333;
+        }
+
+        .tab-item {
+            flexed: 1;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .tab-item:hover {
+            background: #555;
+        }
+
+        .tab-item.active {
+            background: #007bff;
+        }
+
+        .tab-content {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .tab-content-block {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            text-align: center;
+        }
+
+        .tab-content-block.active {
+            display: block;
+        }
+
+        .tab-content-block img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-content-block h3 {
+            color: #333;
+            margin: 0 0 15px;
+            font-size: 24px;
+        }
+
+        .tab-content-block p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tabs">
+    <ul class="tab-items">
+        <li class="tab-item active">Радость</li>
+        <li class="tab-item">Печаль</li>
+        <li class="tab-item">Гнев</li>
+        <li class="tab-item">Брезгливость</li>
+        <li class="tab-item">Страх</li>
+    </ul> 
+
+    <div class="tab-content">
+        <!-- РАДОСТЬ -->
+        <div class="tab-content-block active">
+            <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-k3se-p-kartinki-golovolomka-personazhi-na-prozrac-1.png" alt="Радость">
+            <h3>Радость</h3>
+            <p>Радость — главная эмоция Райли. Она всегда позитивна, энергична и хочет, чтобы девочка была счастливой. Её цель — сделать жизнь яркой и полной улыбок.</p>
+        </div>
+
+        <!-- ПЕЧАЛЬ -->
+        <div class="tab-content-block">
+            <img src="https://avatars.mds.yandex.net/i?id=48e66934f21f6c37375a6bde3fbfde11c7272093-9149794-images-thumbs&n=13" alt="Печаль">
+            <h3>Печаль</h3>
+            <p>Печаль помогает Райли переживать трудные моменты, чувствовать эмпатию и просить о помощи. Без неё радость была бы неполной.</p>
+        </div>
+
+        <!-- ГНЕВ -->
+        <div class="tab-content-block">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-SidqaY59CLvKPSTn4omuFNiQL6Zdnh9Arg&s" alt="Гнев">
+            <h3>Гнев</h3>
+            <p>Гнев защищает Райли, когда её обижают. Любит порядок и не терпит несправедливости. Его пламя на голове загорается, когда он злится!</p>
+        </div>
+
+        <!-- БРЕЗГЛИВОСТЬ -->
+        <div class="tab-content-block">
+            <img src="https://i.pinimg.com/736x/aa/a0/50/aaa050cdea517cacbd19c1ad4f5e9d98.jpg" alt="Брезгливость">
+            <h3>Брезгливость</h3>
+            <p>Брезгливость следит за тем, чтобы Райли не ела что-то вредное. Она модница, любит всё красивое и чистое. Её любимое слово — «Фууу!».</p>
+        </div>
+
+        <!-- СТРАХ -->
+        <div class="tab-content-block">
+            <img src="https://recsquare.ru/upload/resize_cache/webp/medialibrary/45a/f4m74agsdct5bso5z22zmtxckgvklge0.webp" alt="Страх">
+            <h3>Страх</h3>
+            <p>Страх защищает Райли от опасностей: «А вдруг упадём?!». Благодаря ему девочка осторожна и избегает риска. Он всегда на страже!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tabContentCards = document.querySelectorAll('.tab-content-block');
+    const tabItems = document.querySelectorAll('.tab-item');
+    const tabItemsParent = document.querySelector('.tab-items');
+
+    let currentIndex = 0;
+    let intervalId;
+
+    function hideTabContent() {
+        tabContentCards.forEach(card => card.classList.remove('active'));
+        tabItems.forEach(item => item.classList.remove('active'));
+    }
+
+    function showTabContent(index) {
+        hideTabContent();
+        tabContentCards[index].classList.add('active');
+        tabItems[index].classList.add('active');
+    }
+
+    function startAutoSlider() {
+        intervalId = setInterval(() => {
+            currentIndex = (currentIndex + 1) % tabContentCards.length;
+            showTabContent(currentIndex);
+        }, 2500);
+    }
+
+    showTabContent(0);
+    startAutoSlider();
+
+    tabItemsParent.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-item')) {
+            clearInterval(intervalId);
+            tabItems.forEach((item, i) => {
+                if (e.target === item) {
+                    currentIndex = i;
+                    showTabContent(i);
+                }
+            });
+            startAutoSlider();
+        }
+    });
+</script>
+
+</body>
+</html>
